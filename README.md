@@ -27,11 +27,10 @@ The assistant calls `new_part` → `sketch` → `extrude` → `fillet` → `sket
 `chamfer` → `screenshot`, checking the volume after each step (four Ø6×10 holes remove exactly
 1131 mm³), then `new_drawing` → `draw` → `stamp` → `drawing_screenshot` → `save_drawing`.
 
-Both images were produced this way — by the server itself, without touching the mouse:
+The 3D part below and the drawing at the top of this page were both produced this way — by the
+server itself, without touching the mouse:
 
-| 3D part | Drawing with native KOMPAS dimensions and leaders |
-|---|---|
-| <img src="docs/part.png" alt="Plate built by the assistant in KOMPAS-3D" width="300"> | <img src="docs/drawing.png" alt="A4 drawing of the plate" width="520"> |
+<p align="center"><img src="docs/part.png" alt="Plate built by the assistant in KOMPAS-3D" width="360"></p>
 
 ## Capabilities
 
@@ -57,6 +56,12 @@ Both images were produced this way — by the server itself, without touching th
 
 ### Scripting
 - arbitrary Python with access to the KOMPAS API for anything not covered above
+
+## Requirements
+
+- Windows with KOMPAS-3D installed (tested on KOMPAS-3D v25)
+- Python 3.11+
+- any MCP client: Claude Code, Claude Desktop, Cursor, Cline, …
 
 ## Related projects
 
