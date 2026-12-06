@@ -4,7 +4,7 @@ A local [Model Context Protocol](https://modelcontextprotocol.io) server that le
 (Claude Code, Claude Desktop, Cursor, Cline, …) build **3D parts and 2D drawings in KOMPAS-3D**
 through its COM API.
 
-<p align="center"><img src="docs/drawing.png" alt="A drawing made by the assistant through kompas-local" width="720"></p>
+<p align="center"><img src="docs/ped-117/cutaway.png" alt="Cutaway model of a submersible induction motor built by the assistant in KOMPAS-3D" width="760"></p>
 
 - **Runs fully offline** on the engineer's own machine: no cloud, no accounts.
 - **Self-checking.** Every operation reports the volume change and bounding box, so the AI verifies
@@ -16,21 +16,35 @@ through its COM API.
 
 > The source code is private. This repository is a public showcase of the project.
 
-## Example
+## Showcase: submersible motor ПЭД-117
 
-Request to the assistant:
+A complete design package for a submersible induction motor. This kind of motor drives the
+electric submersible pump (ESP) in an injection well of a reservoir pressure maintenance
+system. The AI assistant built everything in KOMPAS-3D through kompas-local, without touching the mouse:
 
-> Create a 60×40×10 mm steel plate in KOMPAS with four Ø6 through holes, R5 corner fillets and a
-> 1 mm chamfer on the top edges. Then make an A4 drawing of it with dimensions and a title block.
+- **3D model**: 20 separate bodies with real clearances and a quarter cutaway. It contains the hollow
+  shaft, three rotor packs, intermediate and lower bearings, an 18-slot stator core with winding,
+  the housing, the base with an oil filter, the head with a thrust bearing, the cable entry, the spline
+  coupling and the flange fasteners.
+- **Assembly drawing, A1, 1:1**: half section and half view with a break, section A-A, 16 position
+  leaders, dimensions, a technical characteristic and technical requirements. All annotations are native,
+  editable KOMPAS objects. Adjacent parts are hatched differently, and the shaft and fasteners are not sectioned
+  (GOST 2.305/2.306).
+- **Specification** per GOST 2.106 (form 1): 17 positions, numbered in specification order.
 
-The assistant calls `new_part` → `sketch` → `extrude` → `fillet` → `sketch` → `extrude(cut)` →
-`chamfer` → `screenshot`, checking the volume after each step (four Ø6×10 holes remove exactly
-1131 mm³), then `new_drawing` → `draw` → `stamp` → `drawing_screenshot` → `save_drawing`.
+Model, drawing and specification come from one geometry description, so changing a dimension
+rebuilds all three in a single call.
 
-The 3D part below and the drawing at the top of this page were both produced this way — by the
-server itself, without touching the mouse:
+<p align="center"><img src="docs/ped-117/ped-117-build.gif" alt="The model being built in KOMPAS-3D, sped up" width="560"></p>
 
-<p align="center"><img src="docs/part.png" alt="Plate built by the assistant in KOMPAS-3D" width="360"></p>
+Screen recording of the whole run, model → drawing → specification (about 1 min, sped up):
+[ped-117-build.mp4](docs/ped-117/ped-117-build.mp4)
+
+| Assembly drawing (A1) | Specification (A4) |
+|---|---|
+| <a href="docs/ped-117/PED-117-assembly-drawing.pdf"><img src="docs/ped-117/assembly-drawing.png" alt="Assembly drawing of the motor" width="520"></a> | <a href="docs/ped-117/PED-117-specification.pdf"><img src="docs/ped-117/specification.png" alt="Specification" width="250"></a> |
+
+Click an image for the PDF. This is a teaching model: the active section is shortened.
 
 ## Capabilities
 
