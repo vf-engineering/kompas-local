@@ -87,4 +87,9 @@ Click an image for the PDF. This is a teaching model: the active section is shor
 Interested in using it or in a demo — open an issue in this repository or write on X:
 [@Vasiliypvm3b](https://x.com/Vasiliypvm3b).
 
+## Disclaimer
+
+This is a non-commercial educational project. It is not affiliated with, endorsed by or sponsored by ASCON.
+KOMPAS-3D is a trademark of ASCON; it is mentioned only to describe compatibility.
+
 © 2026 vf-engineering. All rights reserved.
